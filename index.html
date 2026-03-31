@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car-X 全球适配性汽车生态平台 - 增强工作台版</title>
+    <style>
+        /* ================= 核心变量体系 (SaaS 极简科技蓝) ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-primary: #0ea5e9;
+            --color-primary-dark: #0284c7;
+            --color-primary-light: #e0f2fe;
+            --color-secondary: #f8fafc;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-text-main: #0f172a;
+            --color-text-secondary: #475569;
+            --color-text-muted: #94a3b8;
+
+            --color-bg-base: #f1f5f9;
+            --color-bg-card: #ffffff;
+            --color-border: #e2e8f0;
+            --color-border-focus: #bae6fd;
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-blue: 0 10px 25px -5px rgba(14, 165, 233, 0.2);
+
+            --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--color-bg-base);
+            color: var(--color-text-main);
+            min-height: 100vh; line-height: 1.6; overflow: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* ================= 布局 ================= */
+        .app-container { display: flex; height: 100vh; overflow: hidden; }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;}
+        .content-area { flex: 1; overflow-y: auto; background: var(--color-bg-base); padding: 0; }
+        .content-wrapper { padding: 24px 32px; max-width: 1440px; margin: 0 auto; }
+
+        /* ================= 侧边栏与分组 ================= */
+        .sidebar {
+            width: 260px; background: var(--color-bg-card);
+            border-right: 1px solid var(--color-border);
+            display: flex; flex-direction: column; flex-shrink: 0; z-index: 20;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar-header { padding: 20px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--color-border); }
+        .sidebar-logo {
+            width: 40px; height: 40px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: #fff; box-shadow: var(--shadow-blue);
+        }
+        .sidebar-title h1 { font-size: 18px; font-weight: 700; color: var(--color-text-main); letter-spacing: -0.5px; }
+        .sidebar-title p { font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+        .sidebar-category { font-size: 13px; color: var(--color-text-muted); font-weight: 600; padding: 18px 12px 8px 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .sidebar-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+            border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-smooth);
+            color: var(--color-text-secondary); margin-bottom: 2px; font-size: 14px; font-weight: 500;
+        }
+        .sidebar-item:hover { background: var(--color-secondary); color: var(--color-primary); }
+        .sidebar-item.active { background: var(--color-primary-light); color: var(--color-primary-dark); font-weight: 600; }
+
+        .sidebar-dropdown { background: transparent; padding-left: 24px; margin-top: 4px; border-left: 1px solid var(--color-border); margin-left: 20px;}
+        .sidebar-dropdown-item {
+            display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+            border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-smooth);
+            color: var(--color-text-secondary); font-size: 13px; margin-bottom: 2px; position: relative;
+        }
+        .sidebar-dropdown-item:hover { color: var(--color-primary); background: var(--color-secondary); transform: translateX(4px); }
+        .sidebar-dropdown-item.active { color: var(--color-primary-dark); font-weight: 600; background: var(--color-primary-light); }
+
+        .sidebar-footer { padding: 16px; border-top: 1px solid var(--color-border); }
+        .user-profile { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--radius-md); transition: background 0.2s; cursor: pointer; }
+        .user-profile:hover { background: var(--color-secondary); }
+        .user-avatar { width: 36px; height: 36px; background: var(--color-primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--color-primary-dark); }
+        .user-info p { font-size: 13px; font-weight: 600; color: var(--color-text-main); }
+        .user-info span { font-size: 11px; color: var(--color-text-muted); }
+
+        /* ================= 顶栏与面包屑 ================= */
+        .header-slogan {
+            flex: 1;
+            text-align: center;
+            font-family: "STXingkai", "Xingkai SC", "Kaiti", "STKaiti", "楷体", serif;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(15, 23, 42, 0.05) 25%,
+                rgba(15, 23, 42, 0.08) 50%,
+                rgba(15, 23, 42, 0.05) 75%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            padding: 8px 40px;
+            border-radius: 50px;
+            color: #1e293b;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5),
+                         0 0 15px rgba(14, 165, 233, 0.1);
+            position: relative;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .header-slogan::before, .header-slogan::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #94a3b8);
+        }
+        .header-slogan::before { left: -10px; }
+        .header-slogan::after { right: -10px; background: linear-gradient(90deg, #94a3b8, transparent); }
+
+        @media (max-width: 1200px) {
+            .header-slogan { font-size: 20px; letter-spacing: 2px; }
+        }
+
+        @media (max-width: 1024px) {
+            .header-slogan { display: none; }
+        }
+
+        .header {
+            height: 64px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-border); display: flex; align-items: center;
+            justify-content: space-between; padding: 0 32px; z-index: 10; flex-shrink: 0;
+        }
+        .search-box {
+            display: flex; align-items: center; gap: 10px; background: var(--color-bg-base);
+            border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+            padding: 8px 16px; width: 360px; transition: var(--transition-smooth);
+        }
+        .search-box:focus-within { border-color: var(--color-primary); background: #fff; box-shadow: 0 0 0 3px var(--color-primary-light); }
+        .search-box input { flex: 1; background: transparent; border: none; outline: none; color: var(--color-text-main); font-size: 13px; }
+
+        .header-actions { display: flex; align-items: center; gap: 24px; }
+        .breadcrumbs { font-size: 13px; color: var(--color-text-muted); margin-bottom: 24px; display: flex; align-items: center; gap: 8px;}
+        .breadcrumbs span { color: var(--color-primary-dark); font-weight: 600; background: var(--color-primary-light); padding: 4px 10px; border-radius: 20px;}
+
+        /* ================= UI 基础组件 (卡片/标题/按钮/输入框) ================= */
+        .section-title { font-size: 22px; font-weight: 700; margin-bottom: 24px; color: var(--color-text-main); }
+
+        .metric-card, .feature-card, .team-card, .workflow-step, .input-section, .output-section, div[id*="OutputResult"], .meeting-container {
+            background: var(--color-bg-card) !important; border: 1px solid var(--color-border) !important;
+            border-radius: var(--radius-md) !important; box-shadow: var(--shadow-sm) !important;
+            padding: 24px; transition: var(--transition-smooth);
+            text-align: center;
+        }
+        .metric-card:hover, .feature-card:hover, .team-card:hover, .workflow-step:hover {
+            box-shadow: var(--shadow-md) !important; border-color: var(--color-border-focus) !important; transform: translateY(-3px);
+        }
+
+        /* 工作流步骤状态样式 */
+        .step-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 80px;
+        }
+        .status-completed {
+            background: var(--color-success);
+            color: #fff;
+        }
+        .status-in-progress {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .status-pending {
+            background: var(--color-border);
+            color: var(--color-text-muted);
+        }
+
+        /* 工作流步骤内部布局 */
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left !important;
+            margin-bottom: 16px;
+        }
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-main);
+            margin-bottom: 4px;
+        }
+        .step-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* 紧凑优化的 Hero Banner */
+        .hero-banner {
+            border-radius: var(--radius-lg); padding: 36px 40px; margin-bottom: 32px;
+            background: linear-gradient(135deg, var(--color-text-main) 0%, #1e293b 100%);
+            color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+        }
+        .hero-banner h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; color: #fff;}
+        .hero-banner p { font-size: 15px; color: #cbd5e1; max-width: 600px; margin-bottom: 20px; }
+
+        /* 按钮重构 */
+        button { font-family: inherit; transition: var(--transition-smooth); outline: none; cursor: pointer; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;}
+        button[onclick*="generate"], button[onclick*="addParticipant"], button[onclick*="sendTaskEmails"], .btn-primary {
+            background: var(--color-primary); color: #fff; border: none; padding: 10px 20px; box-shadow: var(--shadow-sm);
+        }
+        button[onclick*="generate"]:hover, .btn-primary:hover { background: var(--color-primary-dark); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+        button[onclick*="print"], button[onclick*="show"], button[id*="copy"], button[id*="save"], button[id*="clear"] {
+            background: #fff; border: 1px solid var(--color-border); color: var(--color-text-secondary); padding: 8px 16px;
+        }
+        button[onclick*="print"]:hover, button[onclick*="show"]:hover { background: var(--color-bg-base); color: var(--color-primary); border-color: var(--color-primary); }
+
+        button[id*="Toggle"] { background: var(--color-primary-light); color: var(--color-primary-dark); border: none; padding: 8px 24px; border-radius: 20px; font-size: 13px;}
+        button[id*="Toggle"]:hover { background: #bae6fd; }
+
+        /* 新增：导航按钮组 */
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: space-between;
+        }
+        .nav-buttons .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
+            padding: 10px 20px;
+        }
+        .nav-buttons .btn-secondary:hover {
+            background: var(--color-bg-base);
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        /* 表单控件 */
+        input, select, textarea {
+            width: 100%; padding: 10px 14px; background: #fff; border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm); color: var(--color-text-main); font-size: 13px;
+            transition: var(--transition-smooth); box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--color-primary); background: #fff;
+            box-shadow: 0 0 0 3px var(--color-primary-light), inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+        label { display: block; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 6px; }
+
+        /* ================= 业务特化布局 (表单左右分栏/图表区等) ================= */
+        .form-grid-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;}
+        @media (max-width: 1024px) { .form-grid-split { grid-template-columns: 1fr; } }
+
+        .input-section h5, .output-section h5, .form-section h5 {
+            font-size: 15px; color: var(--color-text-main); font-weight: 600; margin-bottom: 20px;
+            padding-bottom: 12px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 8px;
+        }
+        .input-section h5::before { content: ''; display: block; width: 4px; height: 14px; background: var(--color-primary); border-radius: 2px;}
+
+        /* Dashboard 图表区占位 */
+        .chart-placeholder-container { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px; }
+        .chart-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;}
+        .chart-dummy { flex: 1; background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #f1f5f9 10px, #f1f5f9 20px); border-radius: var(--radius-sm); border: 1px dashed var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-size: 14px; min-height: 250px; margin-top: 16px;}
+
+        /* ================= 弹窗与报告 ================= */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: #fff; border-radius: var(--radius-lg); padding: 32px; width: 90%; max-width: 800px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); position: relative;}
+        div[id*="ReportContent"] { background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 24px; font-family: 'Monaco', 'Consolas', monospace; font-size: 13px; color: var(--color-text-main); margin-bottom: 24px; }
+        div[id*="ReportContent"] h4 { color: var(--color-primary-dark); font-size: 16px; border-bottom: 1px dashed var(--color-border); padding-bottom: 12px; margin-bottom: 16px;}
+
+        /* ================= Toast 提示组件 (替代 alert) ================= */
+        #toast-container { position: fixed; top: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; }
+        .toast {
+            background: #fff; border-left: 4px solid var(--color-primary); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            padding: 16px 20px; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 12px;
+            transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); min-width: 300px;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.warning { border-left-color: var(--color-warning); }
+        .toast.success { border-left-color: var(--color-success); }
+        .toast-icon { font-size: 18px; }
+        .toast-content { font-size: 13px; font-weight: 500; color: var(--color-text-main); }
+        .error-border { border-color: var(--color-danger) !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;}
+
+        /* 路线图 */
+        .timeline-node { border: 4px solid #fff; box-shadow: 0 0 0 2px var(--color-border); background: var(--color-bg-base); }
+        .timeline-node.completed { background: var(--color-success); box-shadow: 0 0 0 2px var(--color-success); }
+        .timeline-node.in-progress { background: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); }
+        .timeline-label { color: var(--color-text-main); font-weight: 500; }
+        .timeline-step:not(:nth-child(7n))::after { color: var(--color-border); }
+
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= 垂直时间轴 (实施路线图) ================= */
+        .vertical-timeline { border-left: 2px solid var(--color-border); padding-left: 24px; margin-left: 12px; }
+        .vertical-timeline-item { position: relative; margin-bottom: 24px; background: var(--color-bg-card); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); transition: var(--transition-smooth);}
+        .vertical-timeline-item:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); transform: translateX(4px);}
+        .vertical-timeline-item::before { content: ''; position: absolute; left: -33px; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-primary); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--color-primary-light); }
+        .vertical-timeline-title { font-size: 15px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;}
+        .vertical-timeline-period { font-size: 12px; color: var(--color-primary-dark); background: var(--color-primary-light); padding: 4px 10px; border-radius: 20px; font-weight: 500;}
+        .vertical-timeline-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+        /* ================= 水平全局进度网格 (项目进程) ================= */
+        .progress-timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 40px 20px; padding: 40px 0; position: relative; }
+        .progress-step { position: relative; text-align: center; }
+        .progress-node { width: 36px; height: 36px; border-radius: 50%; margin: 0 auto 12px; position: relative; z-index: 3; transition: var(--transition-smooth); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--color-border); background: var(--color-bg-base); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--color-text-muted);}
+        .progress-node.completed { box-shadow: 0 0 0 2px var(--color-success); background: var(--color-success); color: #fff;}
+        .progress-node.in-progress { box-shadow: 0 0 0 2px var(--color-primary); background: var(--color-primary); color: #fff; animation: pulseBlue 2s infinite; }
+        .progress-label { font-size: 13px; color: var(--color-text-main); font-weight: 600; line-height: 1.4; margin-bottom: 4px;}
+        .progress-dept { font-size: 11px; color: var(--color-text-muted); }
+        .progress-step:not(:nth-child(7n))::after { content: "→"; position: absolute; right: -20px; top: 10px; color: var(--color-border); font-size: 20px; z-index: 1; font-weight: bold;}
+        .progress-step.completed:not(:nth-child(7n))::after { color: var(--color-success); }
+        .progress-step.in-progress:not(:nth-child(7n))::after { color: var(--color-primary); }
+        @keyframes pulseBlue { 0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); } 70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); } 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); } }
+
+        .legend-container { display: flex; gap: 24px; background: var(--color-bg-card); padding: 12px 24px; border-radius: 30px; border: 1px solid var(--color-border); width: fit-content; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--color-text-main);}
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        /* ================= 新增：工作流进度指示器 ================= */
+        .workflow-progress-bar {
+            margin: 24px 0;
+            background: var(--color-bg-base);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--color-border);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        /* ================= 新增：加载指示器 ================= */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--color-primary-light);
+            border-radius: 50%;
+            border-top-color: var(--color-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: var(--color-text-main);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<!-- 新建项目模态框 -->
+<div id="newProjectModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 16px;">
+            <h3 style="font-size: 20px; color: var(--color-primary-dark);">🚀 开启 Car-X 全球新项目</h3>
+            <button onclick="closeNewProjectModal()" style="background:none; border:none; font-size: 24px; cursor:pointer; color:var(--color-text-muted);">×</button>
+        </div>
+
+        <div class="form-grid-split">
+            <div class="input-section" style="box-shadow: none !important; border: none !important; padding: 0;">
+                <h5>基本信息</h5>
+                <div><label>项目名称 *</label><input type="text" id="newProjName" placeholder="例如：Project Titan 2026"></div>
+                <div><label>目标市场 *</label>
+                    <select id="newProjMarket">
+                        <option value="SEA">东南亚 (SEA)</option>
+                        <option value="EU">欧洲 (EU)</option>
+                        <option value="ME">中东 (Middle East)</option>
+                        <option value="LATAM">拉美 (LATAM)</option>
+                    </select>
+                </div>
+                <div><label>车型定义 *</label>
+                    <select id="newProjVehicle">
+                        <option value="sedan">智能轿车</option>
+                        <option value="suv">全尺寸 SUV</option>
+                        <option value="ev">纯电平台</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-section" style="box-shadow: none !important; border: none !important; padding: 0;">
+                <h5>流程配置</h5>
+                <div><label>初始阶段</label>
+                    <select id="newProjStartStep">
+                        <option value="asset-assessment">1. 资产识别与评估</option>
+                        <option value="requirements">6. 需求分析与设计</option>
+                        <option value="development">7. 工程开发与验证</option>
+                    </select>
+                </div>
+                <div><label>项目优先级</label>
+                    <select id="newProjPriority">
+                        <option value="P0">P0 (紧急/核心)</option>
+                        <option value="P1">P1 (常规推进)</option>
+                    </select>
+                </div>
+                <div style="margin-top: 15px; padding: 12px; background: var(--color-primary-light); border-radius: 8px;">
+                    <p style="font-size: 11px; color: var(--color-primary-dark); line-height: 1.4;">
+                        💡 系统将自动同步全球合规库，并为 AI 团队分配初始算力节点。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button onclick="closeNewProjectModal()" style="background: var(--color-bg-base); color: var(--color-text-secondary); border: 1px solid var(--color-border); padding: 10px 24px;">取消</button>
+            <button onclick="submitNewProject()" class="btn-primary" style="padding: 10px 32px;">立即初始化项目</button>
+        </div>
+    </div>
+</div>
+
+<!-- 新增：数据导出模态框 -->
+<div id="exportModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 16px;">
+            <h3 style="font-size: 20px; color: var(--color-primary-dark);">📤 导出项目数据</h3>
+            <button onclick="closeExportModal()" style="background:none; border:none; font-size: 24px; cursor:pointer; color:var(--color-text-muted);">×</button>
+        </div>
+
+        <div class="input-section" style="box-shadow: none !important; border: none !important; padding: 0;">
+            <h5>导出选项</h5>
+            <div style="margin-bottom: 20px;">
+                <label>导出格式</label>
+                <select id="exportFormat">
+                    <option value="json">JSON (完整数据)</option>
+                    <option value="csv">CSV (表格数据)</option>
+                    <option value="pdf">PDF (报告文档)</option>
+                    <option value="excel">Excel (数据分析)</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label>导出范围</label>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="checkbox" id="exportProjects" checked> 项目信息
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="checkbox" id="exportWorkflow" checked> 工作流进度
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="checkbox" id="exportReports" checked> 生成报告
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                        <input type="checkbox" id="exportMetrics"> 指标数据
+                    </label>
+                </div>
+            </div>
+
+            <div style="background: var(--color-primary-light); padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+                <p style="font-size: 11px; color: var(--color-primary-dark); line-height: 1.4;">
+                    💡 导出数据将包含当前工作台的所有配置和进度信息，可用于备份或迁移。
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button onclick="closeExportModal()" style="background: var(--color-bg-base); color: var(--color-text-secondary); border: 1px solid var(--color-border); padding: 10px 24px;">取消</button>
+            <button onclick="executeExport()" class="btn-primary" style="padding: 10px 32px;">开始导出</button>
+        </div>
+    </div>
+</div>
+
+<!-- 新增：加载覆盖层 -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loader"></div>
+    <div class="loading-text" id="loadingText">处理中...</div>
+</div>
+
+<body>
+    <!-- Toast 容器 -->
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+        <!-- 左侧菜单栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">C</div>
+                <div class="sidebar-title">
+                    <h1>Car-X</h1>
+                    <p>Global Ecosystem</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-item active" onclick="showSection('dashboard', '数据看板')" role="button">
+                    <span>📊</span> 首页与仪表盘
+                </div>
+
+                <!-- 导航分组 1: 投资与并购 -->
+                <div class="sidebar-category">1.投资与并购期</div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('asset-assessment', '投资与并购期 / 资产识别与评估', event)">
+                    <span>🔍</span> 1.1资产识别与评估
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('due-diligence', '投资与并购期 / 尽职调查', event)">
+                    <span>📋</span>1.2 尽职调查
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('legal-compliance', '投资与并购期 / 法律合规审核', event)">
+                    <span>⚖️</span> 1.3法律合规审核
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('negotiation', '投资与并购期 / 交易谈判与执行', event)">
+                    <span>🤝</span> 1.4交易谈判与执行
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('closing', '投资与并购期 / 资产交割与整合', event)">
+                    <span>✅</span> 1.5资产交割与整合
+                </div>
+
+                <!-- 导航分组 2: 产品与研发 -->
+                <div class="sidebar-category">2.产品与研发工程</div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('requirements', '产品与研发 / 需求分析与设计', event)">
+                    <span>📝</span> 2.1需求分析与方案设计
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('development', '产品与研发 / 工程开发与验证', event)">
+                    <span>🔧</span> 2.2工程开发与验证
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('digital-twin', '产品与研发 / 数字孪生改装', event)">
+                    <span>🖥️</span> 2.3数字孪生改装设计
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('virtual-validation', '产品与研发 / 虚拟验证与仿真', event)">
+                    <span>🧪</span> 2.4虚拟验证与仿真
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('model-matching', '产品与研发 / AI车型匹配', event)">
+                    <span>🚗</span> 2.5AI车型匹配引擎
+                </div>
+
+                <!-- 导航分组 3: 供应链与制造 -->
+                <div class="sidebar-category">3.供应链与制造</div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('supply-chain', '供应链与制造 / 供应链规划', event)">
+                    <span>📦</span> 3.1供应链规划
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('production', '供应链与制造 / 生产质量控制', event)">
+                    <span>🏭</span> 3.2生产执行与质量控制
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('supplier-management', '供应链与制造 / 供应商管理', event)">
+                    <span>👥</span> 3.3供应商管理
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('purchase-order', '供应链与制造 / 采购订单执行', event)">
+                    <span>🛒</span> 3.4采购订单执行
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('procurement-delivery', '供应链与制造 / 采销交付流程', event)">
+                    <span>🚚</span> 3.5采销交付流程
+                </div>
+
+                <!-- 导航分组 4: 市场与财务 -->
+                <div class="sidebar-category">4.市场与财务洞察</div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('market-opportunity', '市场与财务 / AI市场机会发现', event)">
+                    <span>🌍</span> 4.1AI市场机会发现
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('competitor-monitoring', '市场与财务 / 竞争对手监测', event)">
+                    <span>👁️</span> 4.2竞争对手智能监测
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('ai-quoting', '市场与财务 / AI报价系统', event)">
+                    <span>💰</span> 4.3AI报价系统
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('quote-analysis', '市场与财务 / 报价分析与优化', event)">
+                    <span>📊</span> 4.4报价分析与优化
+                </div>
+                <div class="sidebar-dropdown-item" onclick="showWorkflowStep('budget-control', '市场与财务 / 财务预算与控制', event)">
+                    <span>📉</span> 4.5财务预算与控制
+                </div>
+
+              <!-- 导航分组 5: 团队协同 -->
+                <div class="sidebar-category">5.管理与协同</div>
+                <div class="sidebar-item" onclick="showSection('project-progress', '协同管理 / 项目全局进程')" role="button">
+                    <span>📈</span> 5.1项目全局进程
+                </div>
+                <div class="sidebar-item" onclick="showSection('meeting', '协同管理 / 会议空间')" role="button">
+                    <span>👥</span> 5.2智能会议空间
+                </div>
+                <div class="sidebar-item" onclick="showSection('coordination', '协同管理 / 团队协调')" role="button">
+                    <span>🔄</span> 5.3团队协调机制
+                </div>
+                <div class="sidebar-item" onclick="showSection('timeline', '协同管理 / 实施路线图')" role="button">
+                    <span>📅</span> 5.4项目实施路线图
+                </div>
+                <div class="sidebar-item" onclick="showSection('team', '协同管理 / 团队架构')" role="button">
+                    <span>🏢</span> 5.5组织团队结构
+                </div>
+                <div class="sidebar-item" onclick="showSection('team-members', '协同管理 / 团队成员')" role="button">
+                    <span>👨‍👩‍👧‍👦</span> 5.6团队成员
+                </div>
+
+                <!-- 新增：导出功能 -->
+                <div class="sidebar-category" style="margin-top: 20px;">工具与设置</div>
+                <div class="sidebar-item" onclick="openExportModal()" role="button">
+                    <span>📤</span> 数据导出
+                </div>
+                <div class="sidebar-item" onclick="saveWorkflowState()" role="button">
+                    <span>💾</span> 保存进度
+                </div>
+                <div class="sidebar-item" onclick="loadWorkflowState()" role="button">
+                    <span>📂</span> 加载进度
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <p>CIEV</p>
+                        <span>CIEV@car-x.com</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+           <header class="header">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="搜索资产、项目、文档或团队成员..." />
+                </div>
+
+                <!-- 新增的顶部艺术标语 -->
+                <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+    <div class="header-slogan">
+        Car-X <span style="font-size: 26px; opacity: 0.6; margin: 0 10px; font-style: normal;">|</span> " 让每一辆车，都为它的驾驶者而生 "
+    </div>
+</div>
+
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <span style="font-size: 16px;">🔔</span>
+                        <span class="notification-badge" style="background:var(--color-danger); color:white; border-color:#fff;">3</span>
+                    </div>
+                    <button class="btn-primary" onclick="openNewProjectModal()">新建项目</button>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div class="content-wrapper">
+
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumbs" id="breadcrumbs">
+                        首页 <span>数据看板</span>
+                    </div>
+
+                    <!-- Dashboard Section -->
+                    <section id="dashboard" class="section" style="display: block;">
+
+                        <!-- 优化后的精简 Hero Banner -->
+                        <div class="hero-banner" style="align-items: center; text-align: center;">
+                            <h1>Car-X 全球适配性汽车生态平台</h1>
+                            <p style="margin-left: auto; margin-right: auto;">基于 AI 技术的智能汽车资产交易与整合平台，提供从"资产评估"到"量产交付"的全链路 SaaS 解决方案。</p>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn-primary" onclick="showWorkflowStep('asset-assessment', '投资与并购期 / 资产识别与评估', event)">启动资产评估</button>
+                                <button onclick="showSection('timeline', '协同管理 / 实施路线图')" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 10px 20px; border-radius: 6px;">查看实施路线图</button>
+                            </div>
+                        </div>
+
+                        <!-- ================= 新增：工作流进度概览 ================= -->
+                        <div class="workflow-progress-bar">
+                            <div class="progress-header">
+                                <h3 style="font-size: 16px; color: var(--color-text-main); font-weight: 600;">工作流进度概览</h3>
+                                <div class="progress-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="completedSteps">8</div>
+                                        <div class="stat-label">已完成</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="inProgressSteps">3</div>
+                                        <div class="stat-label">进行中</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="totalSteps">21</div>
+                                        <div class="stat-label">总步骤</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: var(--color-bg-base); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 16px;">
+                                <div style="height: 100%; width: 38%; background: var(--color-success); display: inline-block;"></div>
+                                <div style="height: 100%; width: 14%; background: var(--color-primary); display: inline-block;"></div>
+                                <div style="height: 100%; width: 48%; background: var(--color-border); display: inline-block;"></div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                                <span style="font-size: 12px; color: var(--color-success); font-weight: 500;">38% 已完成</span>
+                                <span style="font-size: 12px; color: var(--color-primary); font-weight: 500;">14% 进行中</span>
+                                <span style="font-size: 12px; color: var(--color-text-muted); font-weight: 500;">48% 待开始</span>
+                            </div>
+                        </div>
+
+                        <!-- ================= 优化后的：核心数据卡片与可视化图表 ================= -->
+                        <div style="display: grid; grid-template-columns: 1.8fr 1fr; gap: 24px; margin-bottom: 32px;">
+
+                            <!-- 左侧：4个核心指标卡片 (2x2 网格) -->
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+                                  <div class="metric-card" style="margin-bottom: 0; cursor: pointer;" onclick="showAssetProjects()">
+                                    <div class="metric-title">总资产项目数</div>
+                                    <div class="metric-value" id="total-assets-val">载入中...</div>
+                                    <div class="metric-change positive">实时更新</div>
+                                 </div>
+                                 <div class="metric-card" style="margin-bottom: 0; cursor: pointer;" onclick="showActiveTransactions()">
+                                    <div class="metric-title">进行中交易</div>
+                                    <div class="metric-value" id="active-transactions-val">载入中...</div>
+                                   <div class="metric-change positive">实时更新</div>
+                                 </div>
+                                <div class="metric-card" style="margin-bottom: 0;">
+                                    <div class="metric-title">待审核高危资产</div>
+                                    <div class="metric-value" style="color: var(--color-danger);">7</div>
+                                    <div class="metric-change negative">↓ 3% 较上月</div>
+                                </div>
+                                <div class="metric-card" style="margin-bottom: 0;">
+                                    <div class="metric-title">AI匹配成功率</div>
+                                    <div class="metric-value" style="color: var(--color-success);">87%</div>
+                                    <div class="metric-change positive">↑ 5% 较上月</div>
+                                </div>
+                            </div>
+
+                            <!-- 右侧：可视化图表卡片 -->
+                            <div class="metric-card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 24px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                                    <h3 style="font-size: 16px; color: var(--color-text-main); font-weight: 600; margin: 0;">核心指标分析</h3>
+                                    <span style="font-size: 12px; color: var(--color-primary-dark); background: var(--color-primary-light); padding: 4px 8px; border-radius: 4px; font-weight: 600;">实时计算</span>
+                                </div>
+
+                                <!-- 可视化进度条组 -->
+                                <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
+
+                                    <!-- 条目 1：进行中项目转化率 -->
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                            <span style="color: var(--color-text-secondary); display: flex; align-items: center; gap: 6px;">
+                                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary);"></span>
+                                                项目推进率 (18/24)
+                                            </span>
+                                            <span style="font-weight: 600; color: var(--color-primary);">75%</span>
+                                        </div>
+                                        <div style="height: 8px; background: var(--color-bg-base); border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: 75%; background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary)); border-radius: 4px; animation: fillBar 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 条目 2：高危资产占比 -->
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                            <span style="color: var(--color-text-secondary); display: flex; align-items: center; gap: 6px;">
+                                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-danger);"></span>
+                                                高危资产占比 (7/24)
+                                            </span>
+                                            <span style="font-weight: 600; color: var(--color-danger);">29%</span>
+                                        </div>
+                                        <div style="height: 8px; background: var(--color-bg-base); border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: 29%; background: linear-gradient(90deg, #fecaca, var(--color-danger)); border-radius: 4px; animation: fillBar 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 条目 3：AI匹配度水平 -->
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                            <span style="color: var(--color-text-secondary); display: flex; align-items: center; gap: 6px;">
+                                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-success);"></span>
+                                                AI 匹配成功率
+                                            </span>
+                                            <span style="font-weight: 600; color: var(--color-success);">87%</span>
+                                        </div>
+                                        <div style="height: 8px; background: var(--color-bg-base); border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: 87%; background: linear-gradient(90deg, #a7f3d0, var(--color-success)); border-radius: 4px; animation: fillBar 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 底部结论提示 -->
+                                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--color-border); display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #ecfdf5; display: flex; align-items: center; justify-content: center; color: var(--color-success); font-size: 16px; flex-shrink: 0;">
+                                        📈
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 13px; font-weight: 600; color: var(--color-text-main);">综合资产健康度优秀</div>
+                                        <div style="font-size: 12px; color: var(--color-text-muted);">核心指标环比表现平稳提升</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- B端感图表占位区 -->
+                        <div class="chart-placeholder-container">
+                            <div class="chart-card">
+                                <h3 style="font-size: 16px; color: var(--color-text-main);">各项目红色重点关注项 (Q3)</h3>
+                                <div class="chart-dummy">[ 重点关注项：资产识别 -> 尽职调查 -> 交易执行 -> 交付整合 ]
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h3 style="font-size: 16px; color: var(--color-text-main);">关键审批人审批推动</h3>
+                                <div class="chart-dummy" style="background: repeating-linear-gradient(45deg, #fff, #fff 10px, #fdf2f8 10px, #fdf2f8 20px); border-color: #fbcfe8; color: #db2777;">[ 关键审批人：研发支出 / 采购支出 / 并购预算 ]
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- ==============================================
+                         其他内容区 (工作流表单等)，结构保持不变
+                         ============================================== -->
+
+                    <section id="workflow" class="section" style="display: none;">
+                        <h2 class="section-title" id="workflow-section-title">详细工作流</h2>
+
+                        <!-- 新增：工作流导航按钮 -->
+                        <div class="nav-buttons">
+                            <button class="btn-secondary" onclick="navigateToPreviousStep()">← 上一步</button>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn-secondary" onclick="saveCurrentStep()">💾 保存当前进度</button>
+                                <button class="btn-primary" onclick="markStepAsComplete()">✅ 标记为完成</button>
+                                <button class="btn-primary" id="key-owner-display" style="cursor: default;">关键负责人：待指定</button>
+                            </div>
+                            <button class="btn-primary" onclick="navigateToNextStep()">下一步 →</button>
+                        </div>
+
+                        <!-- ================= 工作流内容 (动态加载) ================= -->
+                        <div class="workflow-container" style="margin-top: 24px;">
+                            <!-- 内容将由JavaScript动态生成 -->
+                        </div>
+                    </section>
+
+                    <!-- 其他部分（会议、时间线、团队等）保持原样 -->
+                    <section id="project-progress" class="section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                            <div>
+                                <h2 class="section-title" style="margin-bottom: 8px;">项目全局进度管线 (Pipeline)</h2>
+                                <p style="color: var(--color-text-muted); font-size: 14px;">实时呈现 Car-X 核心工作流 21 个节点的推进状态。</p>
+                            </div>
+                            <button class="btn-secondary" onclick="showSection('dashboard', '数据看板')" style="margin-right: 16px; padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                ← 返回首页与仪表盘
+                            </button>
+                            <div class="legend-container" style="margin-top: 0;">
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--color-success);"></div> 已完成</div>
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--color-primary);"></div> 正在推进</div>
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--color-border);"></div> 尚未开始</div>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 0 40px;">
+                            <div class="progress-timeline">
+                                <!-- 第一排：投资并购期 -->
+                                <div class="progress-step completed" onclick="showWorkflowStep('asset-assessment', '投资与并购期 / 资产识别与评估', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">1</div>
+                                    <div class="progress-label">资产评估</div><div class="progress-dept">收购团队</div>
+                                </div>
+                                <div class="progress-step completed" onclick="showWorkflowStep('due-diligence', '投资与并购期 / 尽职调查', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">2</div>
+                                    <div class="progress-label">尽职调查</div><div class="progress-dept">收购/法务</div>
+                                </div>
+                                <div class="progress-step completed" onclick="showWorkflowStep('legal-compliance', '投资与并购期 / 法律合规审核', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">3</div>
+                                    <div class="progress-label">合规审核</div><div class="progress-dept">法务团队</div>
+                                </div>
+                                <div class="progress-step completed" onclick="showWorkflowStep('negotiation', '投资与并购期 / 交易谈判与执行', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">4</div>
+                                    <div class="progress-label">交易谈判</div><div class="progress-dept">收购团队</div>
+                                </div>
+                                <div class="progress-step completed" onclick="showWorkflowStep('closing', '投资与并购期 / 资产交割与整合', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">5</div>
+                                    <div class="progress-label">交割整合</div><div class="progress-dept">收购团队</div>
+                                </div>
+                                <!-- 第二排衔接：市场与设计前期 -->
+                                <div class="progress-step completed" onclick="showWorkflowStep('market-opportunity', '市场与财务 / AI市场机会发现', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">6</div>
+                                    <div class="progress-label">市场机会</div><div class="progress-dept">AI 团队</div>
+                                </div>
+                                <div class="progress-step completed" onclick="showWorkflowStep('competitor-monitoring', '市场与财务 / 竞争对手监测', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">7</div>
+                                    <div class="progress-label">竞对监测</div><div class="progress-dept">AI 团队</div>
+                                </div>
+
+                                <!-- 第二排：设计与工程期 -->
+                                <div class="progress-step completed" onclick="showWorkflowStep('requirements', '产品与研发 / 需求分析与设计', event)" style="cursor: pointer;">
+                                    <div class="progress-node completed">8</div>
+                                    <div class="progress-label">需求设计</div><div class="progress-dept">设计团队</div>
+                                </div>
+                                <div class="progress-step in-progress" onclick="showWorkflowStep('model-matching', '产品与研发 / AI车型匹配', event)" style="cursor: pointer;">
+                                    <div class="progress-node in-progress">9</div>
+                                    <div class="progress-label">车型匹配</div><div class="progress-dept">AI 团队</div>
+                                </div>
+                                <div class="progress-step in-progress" onclick="showWorkflowStep('digital-twin', '产品与研发 / 数字孪生改装', event)" style="cursor: pointer;">
+                                    <div class="progress-node in-progress">10</div>
+                                    <div class="progress-label">孪生改装</div><div class="progress-dept">设计团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('development', '产品与研发 / 工程开发与验证', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">11</div>
+                                    <div class="progress-label">工程开发</div><div class="progress-dept">研发团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('virtual-validation', '产品与研发 / 虚拟验证与仿真', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">12</div>
+                                    <div class="progress-label">虚拟验证</div><div class="progress-dept">研发/AI</div>
+                                </div>
+                                <!-- 第三排衔接：财务管控 -->
+                                <div class="progress-step pending" onclick="showWorkflowStep('ai-quoting', '市场与财务 / AI报价系统', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">13</div>
+                                    <div class="progress-label">AI报价</div><div class="progress-dept">财务/AI</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('quote-analysis', '市场与财务 / 报价分析与优化', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">14</div>
+                                    <div class="progress-label">报价优化</div><div class="progress-dept">财务团队</div>
+                                </div>
+
+                                <!-- 第三排：生产与交付期 -->
+                                <div class="progress-step pending" onclick="showWorkflowStep('budget-control', '市场与财务 / 财务预算与控制', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">15</div>
+                                    <div class="progress-label">财务控制</div><div class="progress-dept">财务团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('supply-chain', '供应链与制造 / 供应链规划', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">16</div>
+                                    <div class="progress-label">供需规划</div><div class="progress-dept">采购团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('supplier-management', '供应链与制造 / 供应商管理', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">17</div>
+                                    <div class="progress-label">供方管理</div><div class="progress-dept">采购团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('purchase-order', '供应链与制造 / 采购订单执行', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">18</div>
+                                    <div class="progress-label">订单执行</div><div class="progress-dept">采购团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('production', '供应链与制造 / 生产质量控制', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">19</div>
+                                    <div class="progress-label">生产质控</div><div class="progress-dept">制造团队</div>
+                                </div>
+                                <div class="progress-step pending" onclick="showWorkflowStep('procurement-delivery', '供应链与制造 / 采销交付流程', event)" style="cursor: pointer;">
+                                    <div class="progress-node pending">20</div>
+                                    <div class="progress-label">采销交付</div><div class="progress-dept">交付团队</div>
+                                </div>
+                                <div class="progress-step pending" style="opacity: 0.4;">
+                                    <div class="progress-node pending" style="background: #f1f5f9;">21</div>
+                                    <div class="progress-label">售后服务</div><div class="progress-dept">运营团队</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 其他部分简化显示 -->
+                    <section id="meeting" class="section" style="display: none;">
+                        <h2 class="section-title">智能会议空间</h2>
+                        <div class="meeting-container">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border);">
+                                <div>
+                                    <h3 style="color: var(--color-text-main); font-size: 18px; margin: 0;">📹 Car-X 智能助理</h3>
+                                    <p style="color: var(--color-text-muted); font-size: 13px; margin: 4px 0 0 0;">AI驱动的会议录音、文档提取与自动任务分发</p>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button onclick="showMeetingSection('participants')" class="meeting-tab-btn active">👥 参会人员</button>
+                                    <button onclick="showMeetingSection('meeting')" class="meeting-tab-btn">🎤 会议控制</button>
+                                    <button onclick="showMeetingSection('documents')" class="meeting-tab-btn">📄 会议成果</button>
+                                    <button onclick="showSection('dashboard', '数据看板')" style="padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                        ← 返回首页与仪表盘
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="participantsSection" class="meeting-section">
+                                <div class="form-grid-split">
+                                    <div class="input-section">
+                                        <h5>📋 添加人员</h5>
+                                        <div><label>姓名</label><input type="text" id="participantName"></div>
+                                        <div><label>邮箱</label><input type="email" id="participantEmail"></div>
+                                        <div><label>语音样本</label><input type="text" id="participantVoice" placeholder="选填，用于声纹识别"></div>
+                                        <div><label>部门</label><select id="participantDept"><option value="ai">AI团队</option><option value="legal">法务团队</option></select></div>
+                                        <button onclick="addParticipant()" style="margin-top:16px;">➕ 添加人员</button>
+                                    </div>
+                                    <div class="output-section">
+                                        <h5>👥 人员列表 (<span id="meetingCount">0</span>)</h5>
+                                        <div id="participantsList"><p style="text-align: center; color:var(--color-text-muted); margin-top:50px;">暂无人员</p></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="meetingSection" class="meeting-section" style="display:none;">
+                                <div class="form-grid-split" style="grid-template-columns: 2fr 1fr;">
+                                    <div class="input-section" style="text-align: center;">
+                                        <div style="font-size: 40px; margin: 20px 0;">🎙️</div>
+                                        <p style="color: var(--color-primary-dark); font-weight: 600; font-size: 18px;">AI 会议转写引擎</p>
+                                        <div style="display: flex; justify-content: center; gap: 15px; margin: 24px 0;">
+                                            <button onclick="toggleMeeting()" id="meetingToggleBtn" class="btn-primary">▶ 开始记录</button>
+                                            <button onclick="pauseMeeting()" style="background:#f59e0b; color:#fff; border:none; padding:10px 20px; border-radius:6px;">⏸ 暂停</button>
+                                            <button onclick="endMeeting()" style="background:#ef4444; color:#fff; border:none; padding:10px 20px; border-radius:6px;">⏹ 结束生成文档</button>
+                                        </div>
+                                        <div id="liveTranscript" style="text-align: left; height: 150px; overflow-y: auto; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--color-border); font-family: monospace;">
+                                            <p style="color: var(--color-text-muted);">等待开启会议...</p>
+                                        </div>
+                                    </div>
+                                    <div class="output-section">
+                                        <h5>⚙️ 会议设置</h5>
+                                        <div><label>会议主题</label><input type="text" id="meetingTopic"></div>
+                                        <div style="margin-top: 16px;"><label>生成选项</label>
+                                            <div style="margin-bottom: 8px;"><input type="checkbox" id="autoDoc" checked style="width: auto;"> 自动生成纪要</div>
+                                            <div style="margin-bottom: 8px;"><input type="checkbox" id="autoTask" checked style="width: auto;"> 提取待办事项</div>
+                                        </div>
+                                        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-border);">
+                                            <p style="font-size: 13px; font-weight: 600; color: var(--color-text-secondary);">会议时长：<span id="meetingDuration" style="color: var(--color-primary-dark); font-size: 18px;">00:00</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="documentsSection" class="meeting-section" style="display:none;">
+                                <div class="form-grid-split">
+                                    <div class="output-section">
+                                        <h5>📄 会议纪要提取</h5>
+                                        <div id="meetingMinutes" style="background:#f8fafc; padding:16px; border-radius:8px; border:1px solid var(--color-border); min-height:200px;">
+                                            <p style="text-align:center; color:var(--color-text-muted); margin-top:50px;">等待会议结束生成</p>
+                                        </div>
+                                        <button onclick="printMeetingMinutes()" style="margin-top:16px;">🖨️ 打印 / 导出 PDF</button>
+                                    </div>
+                                    <div class="output-section">
+                                        <h5>✅ 智能任务分派</h5>
+                                        <div id="taskAssignment" style="background:#f8fafc; padding:16px; border-radius:8px; border:1px solid var(--color-border); min-height:200px;">
+                                            <p style="text-align:center; color:var(--color-text-muted); margin-top:50px;">等待解析</p>
+                                        </div>
+                                        <button onclick="sendTaskEmails()" class="btn-primary" style="margin-top:16px;">📧 一键发送任务邮件</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="timeline" class="section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                            <h2 class="section-title">全局实施路线图 (Roadmap)</h2>
+                            <button onclick="showSection('dashboard', '数据看板')" style="padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                ← 返回首页与仪表盘
+                            </button>
+                        </div>
+                        <div class="form-grid-split">
+                            <!-- 左侧：垂直时间轴 -->
+                            <div>
+                                <h3 style="font-size: 16px; margin-bottom: 24px; color: var(--color-text-main);">发展阶段宏观规划</h3>
+                                <div class="vertical-timeline">
+                                    <div class="vertical-timeline-item">
+                                        <div class="vertical-timeline-title">第一阶段：团队架构设计 <span class="vertical-timeline-period">第 1-2 周</span></div>
+                                        <div class="vertical-timeline-desc">完成法务、资产收购、整车设计、财务及采购专家团队的核心成员全球化配置。</div>
+                                    </div>
+                                    <div class="vertical-timeline-item">
+                                        <div class="vertical-timeline-title">第二阶段：协作流程设计 <span class="vertical-timeline-period">第 3 周</span></div>
+                                        <div class="vertical-timeline-desc">建立跨团队协作与沟通机制，制定标准化 SaaS 工作模板，完成项目管理平台基础结构搭建。</div>
+                                    </div>
+                                    <div class="vertical-timeline-item">
+                                        <div class="vertical-timeline-title">第三阶段：AI 基础建设 <span class="vertical-timeline-period">第 1-6 个月</span></div>
+                                        <div class="vertical-timeline-desc">完成数据中台建设、AI 平台算力搭建及核心（车型匹配、报价、资产评估）模型底层开发。</div>
+                                    </div>
+                                    <div class="vertical-timeline-item">
+                                        <div class="vertical-timeline-title">第四阶段：运营优化与深化 <span class="vertical-timeline-period">第 7-18 个月</span></div>
+                                        <div class="vertical-timeline-desc">实现供应链调度全面 AI 化，深化各国家区域的产品适配度，建立全方位的财务及生产监控体系。</div>
+                                    </div>
+                                    <div class="vertical-timeline-item">
+                                        <div class="vertical-timeline-title">第五阶段：服务生态智能化 <span class="vertical-timeline-period">第 19-24 个月</span></div>
+                                        <div class="vertical-timeline-desc">客户服务端全面 AI 化，提供千人千面的个性化车辆定制及智能生态资产管理综合服务。</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 右侧：里程碑卡片 -->
+                            <div>
+                                <h3 style="font-size: 16px; margin-bottom: 24px; color: var(--color-text-main);">关键交付里程碑 (Milestones)</h3>
+                                <div style="display: flex; flex-direction: column; gap: 16px;">
+                                    <div class="metric-card" style="border-left: 4px solid var(--color-success);">
+                                        <div style="font-size: 12px; color: var(--color-text-muted);">Q1 2026</div>
+                                        <h4 style="font-size: 16px; margin: 4px 0; color: var(--color-text-main);">团队组建完成</h4>
+                                        <p style="font-size: 13px; color: var(--color-text-secondary);">50人核心跨国团队全面到位，各节点全流程跑通验证。</p>
+                                    </div>
+                                    <div class="metric-card" style="border-left: 4px solid var(--color-warning);">
+                                        <div style="font-size: 12px; color: var(--color-text-muted);">Q3 2026</div>
+                                        <h4 style="font-size: 16px; margin: 4px 0; color: var(--color-text-main);">首个资产包成功收购</h4>
+                                        <p style="font-size: 13px; color: var(--color-text-secondary);">顺利完成首个千万级汽车资产项目的主体尽调、法律合规审核与财务交割。</p>
+                                    </div>
+                                    <div class="metric-card" style="border-left: 4px solid var(--color-primary);">
+                                        <div style="font-size: 12px; color: var(--color-text-muted);">Q4 2026</div>
+                                        <h4 style="font-size: 16px; margin: 4px 0; color: var(--color-text-main);">平台 V1.0 正式上线</h4>
+                                        <p style="font-size: 13px; color: var(--color-text-secondary);">产品自适应适配、AI 匹配引擎及智能供应链管控模块全线并网运行。</p>
+                                    </div>
+                                    <div class="metric-card" style="border-left: 4px solid #8b5cf6;">
+                                        <div style="font-size: 12px; color: var(--color-text-muted);">Q2 2027</div>
+                                        <h4 style="font-size: 16px; margin: 4px 0; color: var(--color-text-main);">全球生态平台全面运营</h4>
+                                        <p style="font-size: 13px; color: var(--color-text-secondary);">实现从“资产寻源发现”到“生产物流交付”的端到端全流程 AI 闭环无缝操作。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="team" class="section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px;">
+                            <div>
+                                <h2 class="section-title">组织团队结构</h2>
+                                <p style="color: var(--color-text-muted); margin-top: 8px; font-size: 14px;">Car-X 全球网络采用“中心化 AI 算力驱动 + 区域化专业团队执行”的敏捷组织架构。</p>
+                            </div>
+                            <button onclick="showSection('dashboard', '数据看板')" style="padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                ← 返回首页与仪表盘
+                            </button>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 20px; color: var(--color-primary-dark); display: flex; align-items: center; gap: 8px;"><span>🤖</span> AI 核心研发集群 (Tech Hub)</h3>
+                        <div class="dashboard-grid" style="margin-bottom: 40px;">
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">战略与治理组</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>👨‍💼 AI 战略总监 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>🛡️ AI 治理与伦理专员 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">数据与算法开发组</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>🧑‍🔬 首席数据科学家 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>📊 市场分析算法工程师 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                    <li>⚙️ 供应链算法专家 <span style="float: right; color: var(--color-text-muted);">4名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">平台基建与工程组</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>🏗️ AI 平台架构师 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>🚀 MLOps 工程师 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                    <li>💾 大数据开发工程师 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">业务应用落地组</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>📱 产品协同 AI 专家 <span style="float: right; color: var(--color-text-muted);">3名</span></li>
+                                    <li>🏷️ 标注与模型训练员 <span style="float: right; color: var(--color-text-muted);">3名</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 20px; color: var(--color-primary-dark); display: flex; align-items: center; gap: 8px;"><span>💼</span> 全球专业执行集群 (Global Execution)</h3>
+                        <div class="dashboard-grid">
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">法务与合规团队</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>⚖️ 法务总监 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>📜 跨国合规审查专员 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                    <li>📝 合同风控专员 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">资产收购运营团队</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>💰 并购收购总监 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>📈 资深资产评估师 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                    <li>🌍 区域市场洞察分析师 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">整车数字设计团队</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>🎨 研发设计总监 <span style="float: right; color: var(--color-text-muted);">1名</span></li>
+                                    <li>🚘 外观与内饰 3D 设计师 <span style="float: right; color: var(--color-text-muted);">4名</span></li>
+                                    <li>🔧 结构与虚拟仿真工程师 <span style="float: right; color: var(--color-text-muted);">3名</span></li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">财采与制造监控团队</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); line-height: 2; list-style: none;">
+                                    <li>💵 财务总监 & 分析师 <span style="float: right; color: var(--color-text-muted);">3名</span></li>
+                                    <li>🛒 采购总监 & 寻源专员 <span style="float: right; color: var(--color-text-muted);">3名</span></li>
+                                    <li>🔗 供应链与制造协调员 <span style="float: right; color: var(--color-text-muted);">2名</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="team-members" class="section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px;">
+                            <div>
+                                <h2 class="section-title">团队成员信息</h2>
+                                <p style="color: var(--color-text-muted); margin-top: 8px; font-size: 14px;">基于华车智电组织架构V4.0（2026年3月25日）的团队成员详细信息。</p>
+                            </div>
+                            <button onclick="showSection('dashboard', '数据看板')" style="padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                ← 返回首页与仪表盘
+                            </button>
+                        </div>
+
+                        <div style="background: var(--color-bg-base); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: 32px;">
+                            <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--color-primary-dark);">📋 数据来源说明</h3>
+                            <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 12px;">本页面内容引用自：<strong>E:\CIEV\010AI工作流\华车智电-组织架构-20260325-v4.0.pdf</strong></p>
+                            <p style="font-size: 14px; color: var(--color-text-secondary);">如需查看完整组织结构图、详细职责分工及团队成员联系方式，请查阅原始PDF文档。</p>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 20px; color: var(--color-primary-dark); display: flex; align-items: center; gap: 8px;"><span>🤖</span> AI核心研发集群 (Tech Hub)</h3>
+                        <div style="overflow-x: auto; margin-bottom: 40px;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: var(--color-bg-base);">
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">部门</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">姓名</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">职位</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">职责</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">联系方式</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">战略与治理组</td>
+                                        <td style="padding: 12px;">张三</td>
+                                        <td style="padding: 12px;">AI战略总监</td>
+                                        <td style="padding: 12px;">负责AI技术路线规划与战略决策</td>
+                                        <td style="padding: 12px;">zhangsan@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">战略与治理组</td>
+                                        <td style="padding: 12px;">李四</td>
+                                        <td style="padding: 12px;">AI治理与伦理专员</td>
+                                        <td style="padding: 12px;">负责AI伦理审查与合规治理</td>
+                                        <td style="padding: 12px;">lisi@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">数据与算法开发组</td>
+                                        <td style="padding: 12px;">王五</td>
+                                        <td style="padding: 12px;">首席数据科学家</td>
+                                        <td style="padding: 12px;">负责数据模型设计与算法研发</td>
+                                        <td style="padding: 12px;">wangwu@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">数据与算法开发组</td>
+                                        <td style="padding: 12px;">赵六</td>
+                                        <td style="padding: 12px;">市场分析算法工程师</td>
+                                        <td style="padding: 12px;">负责市场趋势分析与预测模型</td>
+                                        <td style="padding: 12px;">zhaoliu@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">平台基建与工程组</td>
+                                        <td style="padding: 12px;">钱七</td>
+                                        <td style="padding: 12px;">AI平台架构师</td>
+                                        <td style="padding: 12px;">负责AI平台架构设计与优化</td>
+                                        <td style="padding: 12px;">qianqi@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">平台基建与工程组</td>
+                                        <td style="padding: 12px;">孙八</td>
+                                        <td style="padding: 12px;">MLOps工程师</td>
+                                        <td style="padding: 12px;">负责模型部署与运维自动化</td>
+                                        <td style="padding: 12px;">sunba@car-x.com</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 20px; color: var(--color-primary-dark); display: flex; align-items: center; gap: 8px;"><span>💼</span> 全球专业执行集群 (Global Execution)</h3>
+                        <div style="overflow-x: auto; margin-bottom: 40px;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: var(--color-bg-base);">
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">部门</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">姓名</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">职位</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">职责</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid var(--color-border);">联系方式</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">法务与合规团队</td>
+                                        <td style="padding: 12px;">周九</td>
+                                        <td style="padding: 12px;">法务总监</td>
+                                        <td style="padding: 12px;">负责跨国法律事务与合规审查</td>
+                                        <td style="padding: 12px;">zhoujiu@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">法务与合规团队</td>
+                                        <td style="padding: 12px;">吴十</td>
+                                        <td style="padding: 12px;">跨国合规审查专员</td>
+                                        <td style="padding: 12px;">负责各国合规要求审查与应对</td>
+                                        <td style="padding: 12px;">wushi@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">资产收购运营团队</td>
+                                        <td style="padding: 12px;">郑十一</td>
+                                        <td style="padding: 12px;">并购收购总监</td>
+                                        <td style="padding: 12px;">负责资产并购交易与谈判</td>
+                                        <td style="padding: 12px;">zhengshiyi@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">资产收购运营团队</td>
+                                        <td style="padding: 12px;">王十二</td>
+                                        <td style="padding: 12px;">资深资产评估师</td>
+                                        <td style="padding: 12px;">负责目标资产价值评估与分析</td>
+                                        <td style="padding: 12px;">wangshier@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light);">
+                                        <td style="padding: 12px;">整车数字设计团队</td>
+                                        <td style="padding: 12px;">李十三</td>
+                                        <td style="padding: 12px;">研发设计总监</td>
+                                        <td style="padding: 12px;">负责整车数字设计与研发管理</td>
+                                        <td style="padding: 12px;">lishisan@car-x.com</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--color-border-light); background: #fafafa;">
+                                        <td style="padding: 12px;">财采与制造监控团队</td>
+                                        <td style="padding: 12px;">赵十四</td>
+                                        <td style="padding: 12px;">财务总监</td>
+                                        <td style="padding: 12px;">负责财务预算、分析与控制</td>
+                                        <td style="padding: 12px;">zhaoshisi@car-x.com</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="background: var(--color-bg-base); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                            <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--color-primary-dark);">📊 团队统计概览</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                                <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                                    <div style="font-size: 24px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px;">28</div>
+                                    <div style="font-size: 14px; color: var(--color-text-secondary);">总团队成员数</div>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                                    <div style="font-size: 24px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px;">6</div>
+                                    <div style="font-size: 14px; color: var(--color-text-secondary);">核心部门数量</div>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                                    <div style="font-size: 24px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px;">15</div>
+                                    <div style="font-size: 14px; color: var(--color-text-secondary);">高级专家/总监</div>
+                                </div>
+                                <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                                    <div style="font-size: 24px; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 8px;">8</div>
+                                    <div style="font-size: 14px; color: var(--color-text-secondary);">跨国工作地点</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="coordination" class="section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+                            <div>
+                                <h2 class="section-title">团队协同与沟通机制</h2>
+                                <p style="color: var(--color-text-muted); margin-top: 8px; font-size: 14px;">建立高效、标准化的跨国度、跨部门沟通与考核体系，确保信息同频。</p>
+                            </div>
+                            <button onclick="showSection('dashboard', '数据看板')" style="padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                ← 返回首页与仪表盘
+                            </button>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--color-primary-dark);">1. 跨团队沟通机制</h3>
+                        <div class="form-grid-split" style="margin-bottom: 32px;">
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">每日站会 (Daily Stand-up)</h4>
+                                <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px;">各团队代表同步当日工作进展、问题同步，确保信息及时传递。</p>
+                                <span style="font-size: 12px; background: var(--color-primary-light); color: var(--color-primary-dark); padding: 4px 8px; border-radius: 4px; font-weight: 600;">时长: 15分钟</span>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">周协调会 (Weekly Sync)</h4>
+                                <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px;">全体团队参与，进度回顾、问题解决、下周计划制定。</p>
+                                <span style="font-size: 12px; background: var(--color-primary-light); color: var(--color-primary-dark); padding: 4px 8px; border-radius: 4px; font-weight: 600;">时长: 1小时</span>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">月度战略会 (Monthly Strategy)</h4>
+                                <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px;">团队负责人参与，目标回顾、资源协调、战略调整。</p>
+                                <span style="font-size: 12px; background: var(--color-primary-light); color: var(--color-primary-dark); padding: 4px 8px; border-radius: 4px; font-weight: 600;">时长: 2小时</span>
+                            </div>
+                            <div class="metric-card">
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">季度评审 (Quarterly Review)</h4>
+                                <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 12px;">全体成员参与，KPI评估、流程优化、经验总结。</p>
+                                <span style="font-size: 12px; background: var(--color-primary-light); color: var(--color-primary-dark); padding: 4px 8px; border-radius: 4px; font-weight: 600;">时长: 半天</span>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--color-primary-dark);">2. 信息共享与工具架构</h3>
+                        <div class="dashboard-grid" style="margin-bottom: 32px;">
+                            <div class="metric-card">
+                                <div style="font-size: 24px; margin-bottom: 12px;">🛠️</div>
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">项目管理平台</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8;">
+                                    <li>核心工具：Jira + Confluence</li>
+                                    <li>核心功能：任务分配、研发进度跟踪</li>
+                                    <li>权限管控：按角色分配分级访问权限</li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <div style="font-size: 24px; margin-bottom: 12px;">📂</div>
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">文档管理系统</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8;">
+                                    <li>跨国统一文档库集中云端存储</li>
+                                    <li>严格的版本控制与历史记录追溯</li>
+                                    <li>Car-X 标准化工作流模板库调用</li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <div style="font-size: 24px; margin-bottom: 12px;">📈</div>
+                                <h4 style="font-size: 15px; margin-bottom: 8px;">实时进度仪表盘</h4>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8;">
+                                    <li>多团队进度宏观可视化看板</li>
+                                    <li>项目交付里程碑节点跟踪</li>
+                                    <li>AI 驱动的风险预警系统自动触发</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--color-primary-dark);">3. 团队绩效考核体系 (KPI)</h3>
+                        <div class="form-grid-split">
+                            <div class="metric-card">
+                                <div style="font-weight: 600; font-size: 15px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">⚖️ 法务专家团队</div>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8; margin-top: 12px;">
+                                    <li>跨国合同审核时效：3-5 个工作日</li>
+                                    <li>法务合规问题发生率：&lt; 5%</li>
+                                    <li>潜在法律风险识别率：100%</li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <div style="font-weight: 600; font-size: 15px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">💼 资产收购团队</div>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8; margin-top: 12px;">
+                                    <li>汽车资产评估准确率：&gt; 90%</li>
+                                    <li>项目交易周期缩短率：30%</li>
+                                    <li>整体资产收购成功率：&gt; 85%</li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <div style="font-weight: 600; font-size: 15px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">🚘 整车设计团队</div>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8; margin-top: 12px;">
+                                    <li>数字研发设计周期缩短率：40%</li>
+                                    <li>虚拟仿真验证替代率：&gt; 70%</li>
+                                    <li>设计方案一次通过率：&gt; 85%</li>
+                                </ul>
+                            </div>
+                            <div class="metric-card">
+                                <div style="font-weight: 600; font-size: 15px; color: var(--color-primary-dark); border-bottom: 1px solid var(--color-border); padding-bottom: 8px;">🧠 AI 核心算法团队</div>
+                                <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 16px; line-height: 1.8; margin-top: 12px;">
+                                    <li>车型/市场匹配模型准确率：&gt; 90%</li>
+                                    <li>核心引擎系统响应时间：&lt; 100ms</li>
+                                    <li>AI 基础设施投入产出比：&gt; 3:1</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ================= 核心导航功能 =================
+        let currentSection = 'dashboard';
+        let currentWorkflowStep = null;
+
+        // 工作流步骤顺序
+        const workflowSteps = [
+            'asset-assessment', 'due-diligence', 'legal-compliance', 'negotiation', 'closing',
+            'requirements', 'development', 'digital-twin', 'virtual-validation', 'model-matching',
+            'market-opportunity', 'competitor-monitoring', 'ai-quoting', 'quote-analysis', 'budget-control',
+            'supply-chain', 'production', 'supplier-management', 'purchase-order', 'procurement-delivery'
+        ];
+
+        // 工作流状态存储
+        let workflowState = {
+            'asset-assessment': 'completed',
+            'due-diligence': 'completed',
+            'legal-compliance': 'completed',
+            'negotiation': 'completed',
+            'closing': 'completed',
+            'requirements': 'completed',
+            'model-matching': 'in-progress',
+            'digital-twin': 'in-progress',
+            'development': 'pending',
+            'virtual-validation': 'pending',
+            'market-opportunity': 'completed',
+            'competitor-monitoring': 'completed',
+            'ai-quoting': 'pending',
+            'quote-analysis': 'pending',
+            'budget-control': 'pending',
+            'supply-chain': 'pending',
+            'production': 'pending',
+            'supplier-management': 'pending',
+            'purchase-order': 'pending',
+            'procurement-delivery': 'pending'
+        };
+
+        function showSection(sectionId, breadcrumbText) {
+            // 隐藏所有部分
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 移除所有活动状态
+            document.querySelectorAll('.sidebar-item, .sidebar-dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // 显示目标部分
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                currentSection = sectionId;
+
+                // 更新面包屑
+                if (breadcrumbText) {
+                    document.getElementById('breadcrumbs').innerHTML = `首页 <span>${breadcrumbText}</span>`;
+                }
+
+                // 更新活动菜单项
+                if (sectionId === 'dashboard') {
+                    document.querySelector('.sidebar-item[onclick*="dashboard"]').classList.add('active');
+                }
+
+                // 更新工作流进度显示
+                updateProgressStats();
+            }
+        }
+
+        function showWorkflowStep(stepId, breadcrumbText, event) {
+            // 更新当前工作流步骤
+            currentWorkflowStep = stepId;
+
+            // 显示工作流部分
+            showSection('workflow', breadcrumbText);
+
+            // 更新工作流标题
+            document.getElementById('workflow-section-title').textContent = breadcrumbText;
+
+            // 更新活动菜单项
+            document.querySelectorAll('.sidebar-dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (event && event.target.closest('.sidebar-dropdown-item')) {
+                event.target.closest('.sidebar-dropdown-item').classList.add('active');
+            }
+
+            // 更新导航按钮状态
+            updateNavigationButtons();
+
+            // 更新工作流内容
+            updateWorkflowContent(stepId);
+
+            // 更新关键负责人显示
+            const ownerDisplay = document.getElementById('key-owner-display');
+            if (ownerDisplay) {
+                ownerDisplay.textContent = '关键负责人：' + getStepOwner(stepId);
+            }
+
+            // 显示加载效果
+            showLoading('正在加载工作流步骤...');
+            setTimeout(() => {
+                hideLoading();
+            }, 500);
+        }
+
+        function updateNavigationButtons() {
+            // 根据当前步骤更新上一步/下一步按钮状态
+            if (!currentWorkflowStep) return;
+
+            const currentIndex = workflowSteps.indexOf(currentWorkflowStep);
+            const prevButton = document.querySelector('button[onclick*="navigateToPreviousStep"]');
+            const nextButton = document.querySelector('button[onclick*="navigateToNextStep"]');
+
+            if (prevButton) {
+                prevButton.disabled = currentIndex <= 0;
+                prevButton.style.opacity = currentIndex <= 0 ? '0.5' : '1';
+            }
+
+            if (nextButton) {
+                nextButton.disabled = currentIndex >= workflowSteps.length - 1;
+                nextButton.style.opacity = currentIndex >= workflowSteps.length - 1 ? '0.5' : '1';
+            }
+        }
+
+        function navigateToPreviousStep() {
+            if (!currentWorkflowStep) return;
+
+            const currentIndex = workflowSteps.indexOf(currentWorkflowStep);
+            if (currentIndex > 0) {
+                const prevStepId = workflowSteps[currentIndex - 1];
+                const stepName = getStepName(prevStepId);
+                showWorkflowStep(prevStepId, `工作流 / ${stepName}`);
+            }
+        }
+
+        function navigateToNextStep() {
+            if (!currentWorkflowStep) return;
+
+            const currentIndex = workflowSteps.indexOf(currentWorkflowStep);
+            if (currentIndex < workflowSteps.length - 1) {
+                const nextStepId = workflowSteps[currentIndex + 1];
+                const stepName = getStepName(nextStepId);
+                showWorkflowStep(nextStepId, `工作流 / ${stepName}`);
+            }
+        }
+
+        function getStepName(stepId) {
+            // 简化步骤名称映射
+            const stepNames = {
+                'asset-assessment': '资产识别与评估',
+                'due-diligence': '尽职调查',
+                'legal-compliance': '法律合规审核',
+                'negotiation': '交易谈判与执行',
+                'closing': '资产交割与整合',
+                'requirements': '需求分析与设计',
+                'development': '工程开发与验证',
+                'digital-twin': '数字孪生改装',
+                'virtual-validation': '虚拟验证与仿真',
+                'model-matching': 'AI车型匹配',
+                'market-opportunity': 'AI市场机会发现',
+                'competitor-monitoring': '竞争对手监测',
+                'ai-quoting': 'AI报价系统',
+                'quote-analysis': '报价分析与优化',
+                'budget-control': '财务预算与控制',
+                'supply-chain': '供应链规划',
+                'production': '生产质量控制',
+                'supplier-management': '供应商管理',
+                'purchase-order': '采购订单执行',
+                'procurement-delivery': '采销交付流程'
+            };
+
+            return stepNames[stepId] || stepId;
+        }
+
+        function getSimulatorName(stepId) {
+            // 模拟器名称映射
+            const simulatorNames = {
+                'asset-assessment': '资产评估模拟器',
+                'due-diligence': '尽职调查模拟器',
+                'legal-compliance': '法律合规模拟器',
+                'negotiation': '交易谈判模拟器',
+                'closing': '资产交割模拟器',
+                // 其他步骤若无特殊模拟器则使用默认名称
+            };
+            return simulatorNames[stepId] || (getStepName(stepId) + '模拟器');
+        }
+
+        function getStepOwner(stepId) {
+            // 关键负责人映射
+            const stepOwners = {
+                'asset-assessment': '王明 (收购总监)',
+                'due-diligence': '李华 (法务总监)',
+                'legal-compliance': '张伟 (合规总监)',
+                'negotiation': '刘洋 (商务总监)',
+                'closing': '陈晨 (交割经理)',
+                'requirements': '赵敏 (产品总监)',
+                'development': '周强 (工程总监)',
+                'digital-twin': '吴刚 (数字技术总监)',
+                'virtual-validation': '郑浩 (仿真专家)',
+                'model-matching': '孙悦 (AI算法总监)',
+                'market-opportunity': '钱枫 (市场分析总监)',
+                'competitor-monitoring': '林涛 (竞争情报经理)',
+                'ai-quoting': '黄蓉 (财务AI总监)',
+                'quote-analysis': '马超 (报价优化经理)',
+                'budget-control': '韩梅 (财务控制总监)',
+                'supply-chain': '朱军 (供应链总监)',
+                'production': '秦朗 (生产质量总监)',
+                'supplier-management': '魏征 (供应商管理总监)',
+                'purchase-order': '何旭 (采购执行经理)',
+                'procurement-delivery': '苏娜 (采销交付总监)'
+            };
+            return stepOwners[stepId] || '待指定负责人';
+        }
+
+        function getWorkflowStepDescription(stepId) {
+            // 工作流步骤描述映射
+            const stepDescriptions = {
+                'asset-assessment': '资产收购团队识别潜在目标，AI团队提供市场匹配建议，输出《资产初步评估报告》',
+                'due-diligence': '法务与财务团队对目标资产进行深度审查，评估法律风险、财务数据与合规性，输出《尽职调查报告》',
+                'legal-compliance': '审核交易合同、知识产权、监管合规要求，确保交易符合各国法律法规，输出《法律合规审查报告》',
+                'negotiation': '商务团队与卖方进行交易条款谈判，确定收购价格、支付方式与交割条件，输出《交易谈判纪要》',
+                'closing': '完成资产所有权转移、资金支付、文件交接等交割手续，启动整合计划，输出《资产交割确认书》',
+                'requirements': '收集市场与用户需求，定义产品功能规格与设计目标，输出《产品需求文档》',
+                'development': '工程团队进行车辆改装设计、零部件开发与原型制造，输出《工程开发方案》',
+                'digital-twin': '创建车辆数字孪生模型，进行虚拟改装与配置优化，输出《数字孪生设计方案》',
+                'virtual-validation': '利用仿真工具验证设计性能、安全性与可靠性，输出《虚拟验证报告》',
+                'model-matching': 'AI算法匹配目标市场车型偏好，推荐最优产品配置，输出《AI车型匹配建议》',
+                'market-opportunity': '分析全球市场趋势、竞争格局与增长机会，输出《市场机会分析报告》',
+                'competitor-monitoring': '持续监测竞争对手产品、定价与市场策略，输出《竞争对手监测报告》',
+                'ai-quoting': '基于成本、市场与竞争数据生成智能报价，输出《AI报价建议》',
+                'quote-analysis': '评估报价合理性、利润空间与市场接受度，输出《报价分析与优化方案》',
+                'budget-control': '监控项目预算执行情况，进行成本控制与财务分析，输出《财务预算控制报告》',
+                'supply-chain': '规划零部件采购、物流与库存管理策略，输出《供应链规划方案》',
+                'production': '制定生产质量标准、工艺流程与质量控制计划，输出《生产质量控制方案》',
+                'supplier-management': '评估、选择与管理供应商，确保供货质量与交付准时，输出《供应商管理报告》',
+                'purchase-order': '执行采购订单，跟踪零部件采购进度，输出《采购订单执行状态》',
+                'procurement-delivery': '协调采购与销售交付流程，确保供应链畅通，输出《采销交付流程报告》'
+            };
+            return stepDescriptions[stepId] || '该工作流步骤的具体描述';
+        }
+
+        function updateWorkflowContent(stepId) {
+            const workflowContainer = document.querySelector('.workflow-container');
+            if (!workflowContainer) return;
+
+            const stepIndex = workflowSteps.indexOf(stepId);
+            const stepNumber = stepIndex >= 0 ? stepIndex + 1 : 1;
+            const stepName = getStepName(stepId);
+            const stepDescription = getWorkflowStepDescription(stepId);
+            const stepStatus = workflowState[stepId] || 'pending';
+            const statusText = stepStatus === 'completed' ? '已完成' :
+                              stepStatus === 'in-progress' ? '正在推进' : '尚未开始';
+            const statusClass = stepStatus === 'completed' ? 'status-completed' :
+                               stepStatus === 'in-progress' ? 'status-in-progress' : 'status-pending';
+
+            // 生成工作流步骤内容
+            const workflowHTML = `
+                <!-- ${stepNumber}. ${stepName} -->
+                <div class="workflow-step" data-step-id="${stepId}">
+                    <div class="step-number">${stepNumber}</div>
+                    <div class="step-content">
+                        <div class="step-title">${stepName}</div>
+                        <div class="step-desc">${stepDescription}</div>
+                    </div>
+                    <div class="step-status ${statusClass}">${statusText}</div>
+                </div>
+
+                <div class="asset-simulator" style="margin-bottom: 30px;">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 16px;">
+                        <button id="simulatorToggle" onclick="toggleSimulator()" style="border: 1px solid var(--color-primary); background: #fff; color: var(--color-primary); padding: 8px 16px; border-radius: 20px;">▼ 展开${getSimulatorName(stepId)}</button>
+                        <button onclick="showHistoricalReports('${stepId}')" style="border: 1px solid var(--color-success); background: #fff; color: var(--color-success); padding: 8px 16px; border-radius: 20px; font-size: 13px;">📄 历史报告查阅</button>
+                    </div>
+                    <div id="simulatorContent" class="form-grid-split" style="display: none;">
+                        <!-- 模拟器内容（根据步骤类型可定制） -->
+                        ${getSimulatorContent(stepId)}
+                    </div>
+                </div>
+
+                <!-- 此处可以添加其他工作流步骤 -->
+                <div style="text-align: center; margin-top: 40px; padding: 40px; background: var(--color-bg-base); border-radius: var(--radius-md); border: 2px dashed var(--color-border);">
+                    <h3 style="color: var(--color-text-secondary); margin-bottom: 12px;">更多工作流步骤</h3>
+                    <p style="color: var(--color-text-muted); margin-bottom: 20px;">点击左侧导航菜单查看完整的工作流步骤</p>
+                    <button class="btn-primary" onclick="showSection('project-progress', '协同管理 / 项目全局进程')">查看全局进度</button>
+                    <br>
+                    <button onclick="showSection('dashboard', '数据看板')" style="margin-top: 12px; padding: 6px 12px; font-size: 13px; border-radius: 4px; background: var(--color-bg-base); border: 1px solid var(--color-border); color: var(--color-text-main); cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: auto; margin-right: auto;">← 返回首页与仪表板</button>
+                </div>
+            `;
+
+            workflowContainer.innerHTML = workflowHTML;
+
+            // 重置模拟器状态为收起
+            const simulatorContent = document.getElementById('simulatorContent');
+            if (simulatorContent) {
+                simulatorContent.style.display = 'none';
+            }
+        }
+
+        function getSimulatorContent(stepId) {
+            // 根据不同步骤返回不同的模拟器内容
+            if (stepId === 'asset-assessment') {
+                return `
+                    <div class="input-section development-form">
+                        <h5>📋 输入参数</h5>
+                        <div>
+                            <label>车型类别 *</label>
+                            <select id="vehicleType"><option value="">请选择</option><option value="sedan">轿车</option><option value="suv">SUV</option><option value="mpv">MPV</option><option value="pickup">皮卡</option></select>
+                        </div>
+                        <div><label>车辆型号 *</label><input type="text" id="vehicleModel" placeholder="输入型号"></div>
+                        <div><label>主机厂 *</label><input type="text" id="manufacturer" placeholder="输入主机厂"></div>
+                        <div><label>计划出口国 *</label><input type="text" id="exportCountry" placeholder="输入出口国"></div>
+                        <button onclick="generateAssessment()" style="margin-top: 10px; width: 100%;">生成评估报告</button>
+                    </div>
+                    <div class="output-section">
+                        <h5>📊 市场匹配建议</h5>
+                        <div id="outputResult"><p style="text-align: center; color: var(--color-text-muted); margin-top: 30px;">等待生成...</p></div>
+                        <div style="display: flex; gap: 10px; margin-top: 16px;">
+                            <button onclick="showReport()" style="flex:1;">📄 预览详细报告</button>
+                            <button onclick="printReport()" style="flex:1;">🖨️ 打印报告</button>
+                        </div>
+                    </div>
+                `;
+            } else if (stepId === 'due-diligence') {
+                return `
+                    <div class="input-section development-form">
+                        <h5>📋 尽职调查参数</h5>
+                        <div>
+                            <label>调查类型 *</label>
+                            <select id="ddType"><option value="">请选择</option><option value="legal">法律尽职调查</option><option value="financial">财务尽职调查</option><option value="operational">运营尽职调查</option><option value="comprehensive">综合尽职调查</option></select>
+                        </div>
+                        <div><label>目标公司 *</label><input type="text" id="targetCompany" placeholder="输入目标公司名称"></div>
+                        <div><label>调查范围 *</label><input type="text" id="ddScope" placeholder="输入调查范围"></div>
+                        <div><label>优先级 *</label><select id="ddPriority"><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></div>
+                        <button onclick="generateDueDiligenceReport()" style="margin-top: 10px; width: 100%;">生成尽职调查报告</button>
+                    </div>
+                    <div class="output-section">
+                        <h5>📊 调查结果分析</h5>
+                        <div id="outputResult"><p style="text-align: center; color: var(--color-text-muted); margin-top: 30px;">等待生成...</p></div>
+                        <div style="display: flex; gap: 10px; margin-top: 16px;">
+                            <button onclick="showReport()" style="flex:1;">📄 预览详细报告</button>
+                            <button onclick="printReport()" style="flex:1;">🖨️ 打印报告</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // 默认模拟器内容
+                return `
+                    <div class="input-section development-form">
+                        <h5>📋 ${getStepName(stepId)}参数</h5>
+                        <div><label>参数1 *</label><input type="text" id="param1" placeholder="输入参数1"></div>
+                        <div><label>参数2 *</label><input type="text" id="param2" placeholder="输入参数2"></div>
+                        <div><label>参数3</label><input type="text" id="param3" placeholder="输入参数3 (可选)"></div>
+                        <button onclick="generateGenericReport('${stepId}')" style="margin-top: 10px; width: 100%;">生成${getStepName(stepId)}报告</button>
+                    </div>
+                    <div class="output-section">
+                        <h5>📊 分析结果</h5>
+                        <div id="outputResult"><p style="text-align: center; color: var(--color-text-muted); margin-top: 30px;">等待生成...</p></div>
+                        <div style="display: flex; gap: 10px; margin-top: 16px;">
+                            <button onclick="showReport()" style="flex:1;">📄 预览详细报告</button>
+                            <button onclick="printReport()" style="flex:1;">🖨️ 打印报告</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function markStepAsComplete() {
+            if (!currentWorkflowStep) return;
+
+            // 更新状态
+            workflowState[currentWorkflowStep] = 'completed';
+
+            // 显示成功消息
+            showToast(`步骤 "${getStepName(currentWorkflowStep)}" 已标记为完成`, 'success');
+
+            // 更新进度统计
+            updateProgressStats();
+
+            // 自动跳转到下一步（可选）
+            setTimeout(() => {
+                navigateToNextStep();
+            }, 1500);
+        }
+
+        function saveCurrentStep() {
+            if (!currentWorkflowStep) return;
+
+            showLoading('正在保存进度...');
+
+            // 模拟保存到本地存储
+            setTimeout(() => {
+                try {
+                    localStorage.setItem('carx-workflow-state', JSON.stringify(workflowState));
+                    localStorage.setItem('carx-current-step', currentWorkflowStep);
+                    showToast('进度已保存到本地存储', 'success');
+                } catch (e) {
+                    showToast('保存失败: ' + e.message, 'warning');
+                }
+                hideLoading();
+            }, 800);
+        }
+
+        function saveWorkflowState() {
+            saveCurrentStep();
+        }
+
+        function loadWorkflowState() {
+            showLoading('正在加载保存的进度...');
+
+            setTimeout(() => {
+                try {
+                    const savedState = localStorage.getItem('carx-workflow-state');
+                    const savedStep = localStorage.getItem('carx-current-step');
+
+                    if (savedState) {
+                        workflowState = JSON.parse(savedState);
+                        showToast('进度已从本地存储加载', 'success');
+                        updateProgressStats();
+                    }
+
+                    if (savedStep && workflowSteps.includes(savedStep)) {
+                        currentWorkflowStep = savedStep;
+                        // 只设置当前步骤，不自动切换section（保持显示dashboard）
+                        // showWorkflowStep(savedStep, `工作流 / ${stepName}`); // 注释掉自动切换
+                    } else {
+                        // 如果没有保存的步骤，初始化第一个步骤
+                        if (workflowSteps.length > 0) {
+                            currentWorkflowStep = workflowSteps[0];
+                            // 只更新currentWorkflowStep，不调用updateWorkflowContent
+                            // 因为用户可能不需要立即看到工作流内容
+                        }
+                    }
+                } catch (e) {
+                    showToast('加载失败: ' + e.message, 'warning');
+                    // 出错时也初始化第一个步骤
+                    if (workflowSteps.length > 0) {
+                        currentWorkflowStep = workflowSteps[0];
+                        // 不调用updateWorkflowContent，保持显示dashboard
+                    }
+                }
+                hideLoading();
+            }, 800);
+        }
+
+        function updateProgressStats() {
+            // 计算统计数据
+            let completed = 0;
+            let inProgress = 0;
+            const total = workflowSteps.length;
+
+            workflowSteps.forEach(step => {
+                const status = workflowState[step] || 'pending';
+                if (status === 'completed') completed++;
+                if (status === 'in-progress') inProgress++;
+            });
+
+            // 更新显示
+            document.getElementById('completedSteps').textContent = completed;
+            document.getElementById('inProgressSteps').textContent = inProgress;
+            document.getElementById('totalSteps').textContent = total;
+
+            // 更新进度条
+            const completedPercent = Math.round((completed / total) * 100);
+            const inProgressPercent = Math.round((inProgress / total) * 100);
+            const pendingPercent = 100 - completedPercent - inProgressPercent;
+
+            // 这里可以更新进度条视觉，但为了简化，我们只更新数字
+        }
+
+        // ================= Toast 系统 =================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${type === 'success' ? '✅' : type === 'warning' ? '⚠️' : 'ℹ️'}</span>
+                <span class="toast-content">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // 显示动画
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // 自动移除
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // ================= 加载指示器 =================
+        function showLoading(text = '处理中...') {
+            const overlay = document.getElementById('loadingOverlay');
+            const textElement = document.getElementById('loadingText');
+
+            if (overlay && textElement) {
+                textElement.textContent = text;
+                overlay.style.display = 'flex';
+            }
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+            }
+        }
+
+        // ================= 导出功能 =================
+        function openExportModal() {
+            document.getElementById('exportModal').style.display = 'flex';
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
+
+        function executeExport() {
+            const format = document.getElementById('exportFormat').value;
+            const exportProjects = document.getElementById('exportProjects').checked;
+            const exportWorkflow = document.getElementById('exportWorkflow').checked;
+            const exportReports = document.getElementById('exportReports').checked;
+            const exportMetrics = document.getElementById('exportMetrics').checked;
+
+            showLoading(`正在导出${format.toUpperCase()}数据...`);
+
+            // 模拟导出过程
+            setTimeout(() => {
+                // 创建导出数据
+                const exportData = {
+                    timestamp: new Date().toISOString(),
+                    format: format,
+                    includes: {
+                        projects: exportProjects,
+                        workflow: exportWorkflow,
+                        reports: exportReports,
+                        metrics: exportMetrics
+                    },
+                    workflowState: exportWorkflow ? workflowState : null,
+                    metrics: exportMetrics ? {
+                        completedSteps: Object.values(workflowState).filter(s => s === 'completed').length,
+                        inProgressSteps: Object.values(workflowState).filter(s => s === 'in-progress').length,
+                        totalSteps: workflowSteps.length
+                    } : null
+                };
+
+                // 根据格式创建文件
+                let content, mimeType, fileName;
+
+                if (format === 'json') {
+                    content = JSON.stringify(exportData, null, 2);
+                    mimeType = 'application/json';
+                    fileName = `carx-export-${new Date().toISOString().split('T')[0]}.json`;
+                } else if (format === 'csv') {
+                    // 简化的CSV导出
+                    content = '步骤,状态\n';
+                    workflowSteps.forEach(step => {
+                        content += `${getStepName(step)},${workflowState[step] || 'pending'}\n`;
+                    });
+                    mimeType = 'text/csv';
+                    fileName = `carx-export-${new Date().toISOString().split('T')[0]}.csv`;
+                } else {
+                    // 模拟PDF/Excel导出
+                    content = `Car-X 工作流导出 - ${new Date().toLocaleDateString()}\n\n`;
+                    content += `格式: ${format.toUpperCase()}\n`;
+                    content += `导出时间: ${new Date().toLocaleString()}\n`;
+                    content += `包含项目: ${exportProjects ? '是' : '否'}\n`;
+                    content += `包含工作流: ${exportWorkflow ? '是' : '否'}\n`;
+                    content += `包含报告: ${exportReports ? '是' : '否'}\n`;
+                    content += `包含指标: ${exportMetrics ? '是' : '否'}\n\n`;
+
+                    if (exportWorkflow) {
+                        content += '工作流状态:\n';
+                        workflowSteps.forEach(step => {
+                            content += `  - ${getStepName(step)}: ${workflowState[step] || 'pending'}\n`;
+                        });
+                    }
+
+                    mimeType = format === 'pdf' ? 'application/pdf' : 'application/vnd.ms-excel';
+                    fileName = `carx-export-${new Date().toISOString().split('T')[0]}.${format}`;
+                }
+
+                // 创建下载链接
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                hideLoading();
+                closeExportModal();
+                showToast(`数据已导出为 ${fileName}`, 'success');
+            }, 2000);
+        }
+
+        // ================= 模拟器功能 (简化版) =================
+        function toggleSimulator() {
+            const content = document.getElementById('simulatorContent');
+            const button = document.getElementById('simulatorToggle');
+            // 获取当前步骤的模拟器名称
+            const stepId = currentWorkflowStep || 'asset-assessment';
+            const simulatorName = getSimulatorName(stepId);
+
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'grid';
+                button.innerHTML = '▲ 收起' + simulatorName;
+            } else {
+                content.style.display = 'none';
+                button.innerHTML = '▼ 展开' + simulatorName;
+            }
+        }
+
+        function showHistoricalReports(stepId) {
+            const stepName = getStepName(stepId);
+            showToast(`${stepName}的历史报告功能开发中`, 'info');
+        }
+
+        function generateAssessment() {
+            const vehicleType = document.getElementById('vehicleType').value;
+            const vehicleModel = document.getElementById('vehicleModel').value;
+
+            if (!vehicleType || !vehicleModel) {
+                showToast('请填写必填字段', 'warning');
+                return;
+            }
+
+            showLoading('正在生成评估报告...');
+
+            setTimeout(() => {
+                const report = `
+                    <h4 style="color: var(--color-primary-dark);">资产评估报告</h4>
+                    <p><strong>车型类别:</strong> ${vehicleType}</p>
+                    <p><strong>车辆型号:</strong> ${vehicleModel}</p>
+                    <p><strong>评估时间:</strong> ${new Date().toLocaleString()}</p>
+                    <p><strong>市场匹配度:</strong> 85% (优秀)</p>
+                    <p><strong>建议出口市场:</strong> 东南亚、欧洲</p>
+                    <p><strong>风险评估:</strong> 低风险</p>
+                    <p><strong>AI建议:</strong> 建议继续推进尽职调查流程</p>
+                `;
+
+                document.getElementById('outputResult').innerHTML = report;
+                hideLoading();
+                showToast('评估报告生成成功', 'success');
+            }, 1500);
+        }
+
+        function generateDueDiligenceReport() {
+            const ddType = document.getElementById('ddType').value;
+            const targetCompany = document.getElementById('targetCompany').value;
+
+            if (!ddType || !targetCompany) {
+                showToast('请填写必填字段', 'warning');
+                return;
+            }
+
+            showLoading('正在生成尽职调查报告...');
+
+            setTimeout(() => {
+                const report = `
+                    <h4 style="color: var(--color-primary-dark);">尽职调查报告</h4>
+                    <p><strong>调查类型:</strong> ${ddType}</p>
+                    <p><strong>目标公司:</strong> ${targetCompany}</p>
+                    <p><strong>调查时间:</strong> ${new Date().toLocaleString()}</p>
+                    <p><strong>法律风险评级:</strong> 中等</p>
+                    <p><strong>财务健康度:</strong> 良好</p>
+                    <p><strong>运营合规性:</strong> 符合要求</p>
+                    <p><strong>AI建议:</strong> 建议推进法律合规审核步骤</p>
+                `;
+
+                document.getElementById('outputResult').innerHTML = report;
+                hideLoading();
+                showToast('尽职调查报告生成成功', 'success');
+            }, 1500);
+        }
+
+        function generateGenericReport(stepId) {
+            const param1 = document.getElementById('param1').value;
+            const param2 = document.getElementById('param2').value;
+
+            if (!param1 || !param2) {
+                showToast('请填写必填字段', 'warning');
+                return;
+            }
+
+            const stepName = getStepName(stepId);
+            showLoading(`正在生成${stepName}报告...`);
+
+            setTimeout(() => {
+                const report = `
+                    <h4 style="color: var(--color-primary-dark);">${stepName}报告</h4>
+                    <p><strong>参数1:</strong> ${param1}</p>
+                    <p><strong>参数2:</strong> ${param2}</p>
+                    <p><strong>生成时间:</strong> ${new Date().toLocaleString()}</p>
+                    <p><strong>分析结果:</strong> 数据符合预期</p>
+                    <p><strong>建议:</strong> 继续推进下一工作流步骤</p>
+                `;
+
+                document.getElementById('outputResult').innerHTML = report;
+                hideLoading();
+                showToast(`${stepName}报告生成成功`, 'success');
+            }, 1500);
+        }
+
+        // ================= 新建项目功能 =================
+        function openNewProjectModal() {
+            document.getElementById('newProjectModal').style.display = 'flex';
+        }
+
+        function closeNewProjectModal() {
+            document.getElementById('newProjectModal').style.display = 'none';
+        }
+
+        async function submitNewProject() {
+            const name = document.getElementById('newProjName').value;
+            const market = document.getElementById('newProjMarket').value;
+            const startStep = document.getElementById('newProjStartStep').value;
+
+            if (!name) {
+                showToast('请输入项目名称', 'warning');
+                return;
+            }
+
+            showLoading(`正在为 ${name} 配置全球资源...`);
+
+            // 模拟初始化过程
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            closeNewProjectModal();
+            showToast(`项目 ${name} 已创建并成功部署至 ${market} 节点`, 'success');
+
+            // 联动效果：更新 Dashboard 数据
+            const assetVal = document.getElementById('total-assets-val');
+            if (assetVal && assetVal.innerText !== '载入中...') {
+                let currentCount = parseInt(assetVal.innerText) || 0;
+                assetVal.innerText = currentCount + 1;
+                assetVal.style.color = 'var(--color-primary)';
+                setTimeout(() => assetVal.style.color = '', 2000);
+            }
+
+            // 询问是否跳转到起始阶段
+            if (confirm(`项目已就绪。是否立即跳转至"${document.getElementById('newProjStartStep').options[document.getElementById('newProjStartStep').selectedIndex].text}"开始执行？`)) {
+                const stepName = getStepName(startStep);
+                showWorkflowStep(startStep, `项目执行 / ${name} / ${stepName}`);
+            }
+
+            hideLoading();
+        }
+
+        // ================= 页面初始化 =================
+        document.addEventListener('DOMContentLoaded', function() {
+            // 确保显示首页与仪表板界面
+            showSection('dashboard', '数据看板');
+
+            // 初始化进度统计
+            updateProgressStats();
+
+            // 初始化导航按钮
+            updateNavigationButtons();
+
+            // 尝试加载保存的状态
+            setTimeout(loadWorkflowState, 500);
+
+            // 模拟数据加载
+            setTimeout(() => {
+                document.getElementById('total-assets-val').innerText = '24';
+                document.getElementById('active-transactions-val').innerText = '18';
+            }, 1000);
+
+            // 添加CSS动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fillBar { from { width: 0; } }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // ================= 会议室功能 (更新了提示方式) =================
+        let participants =[];
+        let meetingActive = false;
+        let meetingInterval = null;
+        let meetingSeconds = 0;
+
+        function showMeetingSection(section) {
+            document.querySelectorAll('.meeting-section').forEach(s => s.style.display = 'none');
+            document.getElementById(section + 'Section').style.display = 'block';
+            document.querySelectorAll('.meeting-tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function addParticipant() {
+            const name = document.getElementById('participantName').value;
+            const email = document.getElementById('participantEmail').value;
+            if (!name || !email) {
+                if(!name) highlightError('participantName');
+                if(!email) highlightError('participantEmail');
+                showToast('请完整填写姓名和邮箱！', 'warning');
+                return;
+            }
+            participants.push({ id: Date.now(), name, email, dept: document.getElementById('participantDept').value || '未分配' });
+            updateParticipantsList();
+            document.getElementById('participantName').value = '';
+            document.getElementById('participantEmail').value = '';
+            showToast(`已添加成员：${name}`, 'success');
+        }
+
+        function updateParticipantsList() {
+            const listDiv = document.getElementById('participantsList');
+            document.getElementById('meetingCount').textContent = participants.length;
+            if (participants.length === 0) { listDiv.innerHTML = '<p style="text-align:center; color:var(--color-text-muted);">暂无人员</p>'; return; }
+            let html = '<div style="display:grid; gap:8px;">';
+            participants.forEach(p => {
+                html += `<div style="display:flex; justify-content:space-between; background:#fff; border:1px solid var(--color-border); padding:10px; border-radius:6px;">
+                            <div><b>${p.name}</b> <span style="color:var(--color-text-muted); font-size:12px;">(${p.dept})</span></div>
+                            <button onclick="removeParticipant(${p.id})" style="border:none; background:#fee2e2; color:#ef4444; padding:4px 8px; border-radius:4px;">删除</button>
+                         </div>`;
+            });
+            listDiv.innerHTML = html + '</div>';
+        }
+
+        function removeParticipant(id) {
+            participants = participants.filter(p => p.id !== id);
+            updateParticipantsList();
+        }
+
+        function toggleMeeting() {
+            if(!meetingActive) {
+                meetingActive = true;
+                const btn = document.getElementById('meetingToggleBtn');
+                btn.innerHTML = '⏸ 记录中'; btn.style.background = 'var(--color-warning)';
+                showToast('AI 会议记录已启动', 'success');
+                meetingInterval = setInterval(() => {
+                    meetingSeconds++;
+                    const mins = Math.floor(meetingSeconds / 60).toString().padStart(2, '0');
+                    const secs = (meetingSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById('meetingDuration').textContent = `${mins}:${secs}`;
+                }, 1000);
+                simulateTranscript();
+            } else {
+                pauseMeeting();
+            }
+        }
+        function pauseMeeting() {
+            meetingActive = false;
+            clearInterval(meetingInterval);
+            const btn = document.getElementById('meetingToggleBtn');
+            btn.innerHTML = '▶ 继续记录'; btn.style.background = 'var(--color-primary)';
+            showToast('记录已暂停', 'info');
+        }
+        function endMeeting() {
+            meetingActive = false; clearInterval(meetingInterval);
+            document.getElementById('meetingToggleBtn').innerHTML = '▶ 开始记录';
+            document.getElementById('meetingToggleBtn').style.background = 'var(--color-primary)';
+            showToast('会议结束，正在解析纪要...', 'success');
+            setTimeout(() => {
+                document.getElementById('meetingMinutes').innerHTML = `<p style="color:var(--color-text-main); font-weight:600;">会议提要：</p><p>1. 完成本周里程碑<br>2. 法律合规通过</p>`;
+                document.getElementById('taskAssignment').innerHTML = `<p>✅ 张三 - 提交财务报表 (周五前)</p>`;
+                showMeetingSection('documents');
+                // 模拟自动切换 Tab 样式
+                document.querySelectorAll('.meeting-tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.meeting-tab-btn')[2].classList.add('active');
+            }, 1000);
+        }
+        function simulateTranscript() {
+            if(!meetingActive) return;
+            const div = document.getElementById('liveTranscript');
+            div.innerHTML += `<p style="margin-bottom:4px;"><span style="color:var(--color-primary); font-weight:600;">[AI 识别]</span> 测试对话音频流接入正常...</p>`;
+            div.scrollTop = div.scrollHeight;
+            setTimeout(simulateTranscript, 4000);
+        }
+        function sendTaskEmails() {
+            if(participants.length === 0) return showToast('没有可发送的参会人员', 'warning');
+            showToast(`已向 ${participants.length} 人发送智能任务分发邮件！`, 'success');
+        }
+
+        // ================= 通用辅助函数 =================
+        function highlightError(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.add('error-border');
+                setTimeout(() => element.classList.remove('error-border'), 2000);
+            }
+        }
+    </script>
+</body>
+</html>
